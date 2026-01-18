@@ -1,0 +1,23 @@
+# Python dependencies 
+# Install with: pip install -r requirements.txt
+
+langchain
+langchain-community
+langchain-core
+langchain-text-splitters
+langchain-google-genai
+langchain-huggingface
+
+sentence-transformers
+faiss-cpu
+
+# PDF parsing
+pypdf
+PyMuPDF
+
+# Optional but used in the notebook (hybrid rerank + token-aware splitting)
+flashrank
+tiktoken
+
+# BM25 backend used by LangChain's BM25Retriever
+rank-bm25
