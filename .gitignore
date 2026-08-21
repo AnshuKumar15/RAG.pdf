@@ -14,3 +14,6 @@ __pycache__/
 
 # FAISS local index cache
 faiss_cache/
+
+# VS Code settings
+.vscode/
