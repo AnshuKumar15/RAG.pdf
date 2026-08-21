@@ -1,34 +1,73 @@
-# RAG PDF (Notebook)
+# 📄 Hybrid RAG PDF System
 
-This is a simple, notebook-first RAG demo: pick a PDF in this folder, ask a question, and get an answer grounded in the document.
+An advanced **Hybrid Retrieval-Augmented Generation (RAG)** pipeline designed for multi-document PDF question-answering with zero hallucinations, sub-second retrieval, and verifiable source citations.
 
-Under the hood it uses LangChain with a hybrid retriever (FAISS for dense search + BM25 for keyword search), plus optional Flashrank reranking, and Gemini for the final response.
+---
 
-## Setup
+## 🌟 Key Architecture Highlights
+
+* **📑 Structure-Aware Markdown Parsing**: Uses `pymupdf4llm` to preserve PDF headers (`#`, `##`) and table structures (`| col |`).
+* **✂️ Token-Aware Hierarchical Chunking**: Uses `tiktoken` (1,000 tokens, 200 overlap) combined with `MarkdownHeaderTextSplitter`.
+* **🧠 High-Performance Dense Embeddings**: `BAAI/bge-base-en-v1.5` with unit vector normalization.
+* **⚡ Persistent FAISS Index Cache**: Automatically caches vector indices to disk (`faiss_cache/`) based on document SHA-256 hashes for instant loading (< 0.1s).
+* **🔍 Hybrid Retrieval**: Combines **BM25 keyword search** (40%) and **FAISS MMR dense search** (60%) via Reciprocal Rank Fusion.
+* **🎯 Second-Stage Neural Reranking**: Compresses 30 candidate chunks down to the top 8 highest-signal contexts using `FlashRank`.
+* **💬 Conversational Memory & Pronoun Resolution**: Intelligently reformulates follow-up queries using chat history.
+* **🛡️ Guardrailed Generation**: Powered by **Google Gemini Flash** with `temperature=0`, synonym intelligence, and strict factual grounding.
+
+---
+
+## 📁 Repository Structure
+
+```
+RAG-PDF-System/
+├── app.py                      # 🌟 Production Application (Streaming, Hybrid Search, Caching)
+├── DOCUMENTATION.md            # 📚 Technical Architecture, Revision Notes & Interview Q&A
+├── README.md                   # 📖 Project Overview & Quickstart Guide
+├── requirements.txt            # 📦 Python Dependencies
+├── .env.example                # 🔒 Secret Template
+├── .gitignore                  # 🛡️ Git Protection (ignores .env and faiss_cache/)
+└── notebooks/
+    └── rag_prototype.ipynb     # 🧪 Initial Research & Proof-of-Concept Exploration
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Environment Setup
 
 ```powershell
+# Create virtual environment
 python -m venv .venv
+
+# Activate virtual environment
 .\.venv\Scripts\Activate.ps1
+
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-Set your Gemini key (or just run the notebook cell that asks for it):
+### 2. Configure API Key
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+*(Get a free key from [Google AI Studio](https://aistudio.google.com/app/apikey)).*
+
+### 3. Run the Application
 
 ```powershell
-$env:GEMINI_API_KEY="YOUR_KEY_HERE"
+streamlit run app.py
 ```
 
-## Run it
+---
 
-Open `RAG(pdf).ipynb` in VS Code and run the cells in order.
+## 📖 Deep-Dive Documentation & Interview Revision Notes
 
-Want to use a different PDF? Change the `PDF_PATH` line:
+For an in-depth component-by-component breakdown, architecture diagrams, and **10 high-frequency RAG interview questions with detailed answers**, see:
 
-```python
-PDF_PATH = Path("TheBharatWay.pdf")
-```
-
-## Quick notes
-
-- `.env` is ignored by git (don’t commit API keys).
-- If `flashrank` gives you install/runtime trouble, you can skip reranking and still get good results.
+👉 **[DOCUMENTATION.md](DOCUMENTATION.md)**

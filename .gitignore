@@ -12,6 +12,5 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# OS
-.DS_Store
-Thumbs.db
+# FAISS local index cache
+faiss_cache/
